@@ -21,19 +21,12 @@ A text-based dungeon adventure written in C# / .NET, built incrementally across 
 
 
 ```cmd
-
 git clone https://github.com/Yordandre/AdventureGame.git
-
 cd AdventureGame
-
 dotnet restore
-
 dotnet build
-
 dotnet test
-
 dotnet run --project src/AdventureGame
-
 ```
 
 
@@ -70,21 +63,13 @@ Commands are case-insensitive.
 
 
 ```text
-
-&#x20;            [Chapel]---[Archive*]          [Workshop]---(Goblin)---[Inner Hall: Chest]
-
-&#x20;                           |                    |  (opened by the Lever)
-
+             [Chapel]---[Archive*]          [Workshop]---(Goblin)---[Inner Hall: Chest]
+                            |                    |  (opened by the Lever)
 [Entrance]-------------[Gallery]---Iron Door---[Storage: Lever]
-
-&#x20;    |
-
-&#x20;Wooden Door
-
-&#x20;    |
-
+     |
+ Wooden Door
+     |
 [Courtyard]                                     * Archive is dark
-
 ```
 
 
@@ -94,13 +79,9 @@ Commands are case-insensitive.
 
 
 ```text
-
 GO EAST, TAKE LAMP, USE LAMP, GO NORTH, TAKE IRON KEY, GO SOUTH, OPEN IRON DOOR,
-
 GO EAST, TAKE WEAPON, INTERACT LEVER, GO NORTH, USE WEAPON ON GOBLIN, GO EAST,
-
 TAKE CHEST KEY, OPEN TREASURE CHEST, TAKE TREASURE
-
 ```
 
 
@@ -110,9 +91,7 @@ Repeatable demo inputs for each GDD Baseline Demonstration checklist are in [`do
 
 
 ```cmd
-
 dotnet run --project src/AdventureGame < docs/demo/run-a-successful-adventure.txt
-
 ```
 
 
@@ -126,23 +105,14 @@ In PowerShell, use: `Get-Content docs/demo/run-a-successful-adventure.txt | dotn
 
 
 ```text
-
 AdventureGame/
-
 ├── src/AdventureGame/            game source (Program, Room, Player, Item, commands, ...)
-
 ├── tests/AdventureGame.Tests/    xUnit tests (unit tests + full-game console tests)
-
 ├── docs/demo/                    repeatable demo inputs
-
 ├── .github/workflows/dotnet.yml  CI: restore, build, test on every push
-
 ├── RTM.MD                        GDD Requirement Traceability Matrix
-
 ├── AdventureGame.slnx
-
 └── .gitignore
-
 ```
 
 
