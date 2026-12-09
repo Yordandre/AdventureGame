@@ -154,7 +154,7 @@ public class DoorTests
 
         try
         {
-            Console.SetOut(original == null ? output : output);
+            Console.SetOut(output);
             action();
         }
         finally
