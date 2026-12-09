@@ -113,7 +113,7 @@ public class GrueCommandTests
         int drop = take.IndexOf("You drop the Lamp.", StringComparison.Ordinal);
         Assert.True(drop >= 0);
         string afterDrop = take.Substring(drop);
-        Assert.Contains("Items: Brass Token, Iron Key, Lamp", afterDrop);
+        Assert.Contains("Items: Brass Token, Iron Key, Spare Lamp, Lamp", afterDrop);
         Assert.Contains("You take the Lamp.", afterDrop);
         Assert.DoesNotContain("The room falls dark.", afterDrop);
         Assert.DoesNotContain("A Grue devours you.", afterDrop);
@@ -464,5 +464,57 @@ public class GrueCommandTests
         Assert.Contains("You move SOUTH to Gallery.", malformed);
         Assert.DoesNotContain("A Grue devours you.", malformed);
         Assert.Contains("You leave the dungeon.", malformed);
+    }
+
+    // ----- Capstone changes (Game design document) -----
+    [Fact]
+    public void WoodenDoor_UnlockedClosedDoorOpensWithoutKeyAndIsTraversable()
+    {
+        string output = Play("GO SOUTH", "OPEN WOODEN DOOR", "GO SOUTH", "GO NORTH", "OPEN WOODEN DOOR", "QUIT");
+
+        int blocked = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+        int opened = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+        int entered = output.IndexOf("You move SOUTH to Courtyard.", StringComparison.Ordinal);
+        int returned = output.IndexOf("You move NORTH to Entrance.", StringComparison.Ordinal);
+        int again = output.IndexOf("The Wooden Door is already open.", StringComparison.Ordinal);
+        Assert.True(blocked >= 0);
+        Assert.True(opened > blocked);
+        Assert.True(entered > opened);
+        Assert.True(returned > entered);
+        Assert.True(again > returned);
+        Assert.Contains("SOUTH door: Wooden Door (closed)", output);
+        Assert.Contains("SOUTH door: Wooden Door (open)", output);
+        Assert.DoesNotContain("You need its key", output);
+    }
+
+    [Fact]
+    public void SpareLamp_OffLampInUnlitArchiveDoesNotMakeTakeOrUseSafe()
+    {
+        string seen = Play("GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "LOOK", "QUIT");
+        Assert.Contains("Items: Brass Token, Iron Key, Spare Lamp", seen);
+
+        string take = Play("GO EAST", "TAKE LAMP", "USE LAMP", "DROP LAMP", "GO NORTH", "TAKE SPARE LAMP", "QUIT");
+        Assert.Contains("It is dark. You cannot see the room or its contents.", take);
+        Assert.Contains("A Grue devours you.", take);
+        Assert.DoesNotContain("You take the Spare Lamp.", take);
+        Assert.DoesNotContain("You leave the dungeon.", take);
+
+        string use = Play("GO EAST", "GO NORTH", "USE SPARE LAMP", "QUIT");
+        Assert.Contains("A Grue devours you.", use);
+        Assert.DoesNotContain("You are not carrying SPARE LAMP.", use);
+    }
+
+    [Fact]
+    public void Chapel_NonEntryExitFromDarkArchiveIsFatalButSafeWithLight()
+    {
+        string fatal = Play("GO EAST", "GO NORTH", "GO WEST", "QUIT");
+        Assert.Contains("You rush blindly ahead", fatal);
+        Assert.Contains("A Grue devours you.", fatal);
+        Assert.DoesNotContain("You move WEST to Chapel.", fatal);
+
+        string lit = Play("GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "GO WEST", "GO EAST", "QUIT");
+        Assert.Contains("You move WEST to Chapel.", lit);
+        Assert.Contains("You move EAST to Archive.", lit);
+        Assert.DoesNotContain("A Grue devours you.", lit);
     }
 }

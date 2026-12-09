@@ -16,11 +16,17 @@ public class Program
         Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
         Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
         Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
+        // Capstone fix (GDD 1.7.0, AGB-FR-014): the baseline needs an unlocked, closed door.
+        Room courtyard = new Room("Courtyard", "A small open-air courtyard overgrown with ivy.");
+        // Capstone fix (GDD 9.2): gives the dark Archive a second, non-entry exit.
+        Room chapel = new Room("Chapel", "A silent chapel lit through a cracked stained-glass window.");
 
         entrance.Connect(EAST, gallery);
         gallery.Connect(NORTH, archive);
         gallery.Connect(EAST, storage);
         workshop.Connect(EAST, innerHall);
+        entrance.Connect(SOUTH, courtyard);
+        archive.Connect(WEST, chapel);
 
         Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
         Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
@@ -38,6 +44,14 @@ public class Program
 
         archive.PlaceItem(ironKey);
         gallery.AttachDoor(EAST, ironDoor);
+
+        // Capstone fix (GDD 9.2): a switched-off Lamp that starts in the dark Archive.
+        Lamp spareLamp = new Lamp("Spare Lamp", "A dented lamp with no oil smell. It is switched off.");
+        archive.PlaceItem(spareLamp);
+
+        // Capstone fix (GDD 1.7.0): unlocked, closed door (no key required).
+        Door woodenDoor = new Door("Wooden Door");
+        entrance.AttachDoor(SOUTH, woodenDoor);
 
         Lever lever = new Lever("Lever", storage, workshop, NORTH);
         storage.PlaceInteractable(lever);
