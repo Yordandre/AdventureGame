@@ -13,9 +13,15 @@ public class Player
 
     public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
 
+    // Bonus (MAP): rooms the Player has actually entered, in first-visit order.
+    private readonly List<Room> _visitedRooms = new List<Room>();
+
+    public IReadOnlyList<Room> VisitedRooms => _visitedRooms.AsReadOnly();
+
     public Player(Room startingRoom)
     {
         CurrentRoom = startingRoom ?? throw new ArgumentNullException(nameof(startingRoom));
+        _visitedRooms.Add(startingRoom);
     }
 
     public bool TryMove(string direction, out string message)
@@ -65,6 +71,12 @@ public class Player
         };
 
         CurrentRoom = destination;
+
+        if (!_visitedRooms.Contains(destination))
+        {
+            _visitedRooms.Add(destination);
+        }
+
         message = $"You move {direction} to {CurrentRoom.Name}.";
         return true;
     }

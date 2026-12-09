@@ -83,13 +83,14 @@ public class Program
             new InventoryCommand(),
             new UseCommand(),
             new OpenCommand(),
-            new InteractCommand()
+            new InteractCommand(),
+            new MapCommand()
         };
 
         Console.WriteLine("Adventure Game — Treasure and Victory");
         Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-            $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-            $"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+            $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
+            $"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
 
         Program.ShowRoom(player);
 
@@ -101,8 +102,8 @@ public class Program
             if (normalized.Length == 0)
             {
                 Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-                    $"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                    $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
+                    $"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
                 continue;
             }
 
@@ -127,8 +128,8 @@ public class Program
             if (selected is null)
             {
                 Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-                    $"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                    $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
+                    $"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
                 continue;
             }
 
