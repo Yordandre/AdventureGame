@@ -208,6 +208,7 @@ public class Room
 
         return null;
     }
+
     public void PlaceGoblin(Goblin goblin)
     {
         ArgumentNullException.ThrowIfNull(goblin);
@@ -262,5 +263,10 @@ public class Room
         }
 
         return null;
+    }
+
+    public bool RemoveGoblin(Goblin goblin)
+    {
+        return _goblins.Remove(goblin);
     }
 }
