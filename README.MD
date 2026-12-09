@@ -47,27 +47,16 @@ Expected: the build finishes with 0 errors, `dotnet test` reports 104 tests pass
 
 
 | Command | Example | Notes |
-
 | --- | --- | --- |
-
 | `GO <direction>` | `GO EAST` | NORTH, SOUTH, EAST, WEST |
-
 | `LOOK` | `LOOK` | Shows the current room, if it is lit |
-
 | `TAKE <item>` | `TAKE IRON KEY` | Multiword names are allowed |
-
 | `DROP <item>` | `DROP OLD COIN` | |
-
 | `USE <item> [ON <target>]` | `USE WEAPON ON GOBLIN` | `ON` separates the item from the target |
-
 | `OPEN <object>` | `OPEN TREASURE CHEST` | Doors and the chest; needs the matching key if locked |
-
 | `INTERACT <object>` | `INTERACT LEVER` | |
-
 | `INVENTORY` | `INVENTORY` | |
-
 | `MAP` | `MAP` | Bonus: map of the rooms you have visited |
-
 | `QUIT` | `QUIT` | Always safe, even in the dark |
 
 
@@ -163,19 +152,12 @@ AdventureGame/
 
 
 | Concept | Where to look |
-
 | --- | --- |
-
 | Encapsulation | `Room.Connect` + private neighbor setters; `Player.TryMove`; private `Health` setter |
-
 | Inheritance | `Lamp`, `Potion`, `Weapon` derive from `Item` |
-
 | Polymorphism (virtual/override) | `Item.TryUse` overridden in `Lamp`, `Potion`, `Weapon` |
-
 | Interfaces + polymorphism | `ICommand` (9 commands), `IOpenable` (`Door`, `TreasureChest`), `IInteractable` (`Lever`) |
-
 | Object identity | Keys and the Treasure are matched by reference (`ReferenceEquals`, `Player.Carries`) |
-
 | Derived state | `Lever.IsActivated`, `Player.IsDefeated`, Victory = `player.Carries(treasure)` |
 
 
